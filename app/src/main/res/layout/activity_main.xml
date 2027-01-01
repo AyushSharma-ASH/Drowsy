@@ -6,14 +6,20 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_glass_aurora">
 
-    <!-- Scrollable Screen Content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+    <!-- Scrollable Screen Content (strictly above bottom navigation dock) -->
     <ScrollView
         android:id="@+id/main_scroll_view"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
-        android:paddingBottom="96dp">
+        android:paddingBottom="24dp">
 
         <LinearLayout
             android:id="@+id/tabs_transition_root"
@@ -22,7 +28,7 @@
             android:orientation="vertical"
             android:paddingHorizontal="18dp"
             android:paddingTop="20dp"
-            android:paddingBottom="16dp">
+            android:paddingBottom="20dp">
 
             <!-- Persistent Glass Header -->
             <LinearLayout
@@ -1258,30 +1264,36 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Floating Glass Bottom Navigation Dock -->
+    <!-- Floating Glass Bottom Navigation Dock (never overlaps scroll content) -->
     <LinearLayout
         android:id="@+id/bottom_glass_nav"
         android:layout_width="match_parent"
         android:layout_height="58dp"
-        android:layout_gravity="bottom"
-        android:layout_marginHorizontal="18dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="8dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/bg_glass_nav"
         android:elevation="12dp"
         android:gravity="center"
         android:orientation="horizontal"
-        android:padding="5dp">
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="5dp">
 
         <TextView
             android:id="@+id/nav_tab_dashboard"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginHorizontal="2dp"
             android:layout_weight="1"
             android:background="@drawable/bg_glass_pill"
             android:clickable="true"
+            android:ellipsize="end"
             android:focusable="true"
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="6dp"
+            android:singleLine="true"
             android:text="@string/tab_dashboard"
             android:textColor="#FFFFFF"
             android:textSize="13sp"
@@ -1291,27 +1303,39 @@
             android:id="@+id/nav_tab_insights"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginHorizontal="2dp"
             android:layout_weight="1"
             android:clickable="true"
+            android:ellipsize="end"
             android:focusable="true"
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="6dp"
+            android:singleLine="true"
             android:text="@string/tab_insights"
-            android:textColor="#94A3B8"
+            android:textColor="#CBD5E1"
             android:textSize="13sp" />
 
         <TextView
             android:id="@+id/nav_tab_settings"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginHorizontal="2dp"
             android:layout_weight="1"
             android:clickable="true"
+            android:ellipsize="end"
             android:focusable="true"
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="6dp"
+            android:singleLine="true"
             android:text="@string/tab_settings"
-            android:textColor="#94A3B8"
+            android:textColor="#CBD5E1"
             android:textSize="13sp" />
+    </LinearLayout>
+
     </LinearLayout>
 
 </FrameLayout>

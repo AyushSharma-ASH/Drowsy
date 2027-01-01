@@ -1399,7 +1399,7 @@ public final class OverlayController {
         GradientDrawable card = new GradientDrawable();
         card.setShape(GradientDrawable.RECTANGLE);
         card.setCornerRadius(dpToPx(20));
-        card.setColor(theme.overlayCardBg);
+        card.setColor((0xF8 << 24) | (theme.overlayCardBg & 0x00FFFFFF));
         card.setStroke(Math.max(1, dpToPx(1)), theme.borderStroke);
         cardView.setBackground(card);
     }
@@ -1546,10 +1546,12 @@ public final class OverlayController {
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                        | WindowManager.LayoutParams.FLAG_DIM_BEHIND,
                 PixelFormat.TRANSLUCENT
         );
         params.gravity = Gravity.CENTER;
+        params.dimAmount = 0.78f;
         return params;
     }
 

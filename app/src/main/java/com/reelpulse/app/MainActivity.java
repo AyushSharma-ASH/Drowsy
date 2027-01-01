@@ -23,6 +23,7 @@ import android.transition.TransitionManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -350,9 +351,10 @@ public class MainActivity extends AppCompatActivity {
         layoutTabInsights.setVisibility(tab == TAB_INSIGHTS ? View.VISIBLE : View.GONE);
         layoutTabSettings.setVisibility(tab == TAB_SETTINGS ? View.VISIBLE : View.GONE);
 
-        styleNavPill(navTabDashboard, tab == TAB_DASHBOARD);
-        styleNavPill(navTabInsights, tab == TAB_INSIGHTS);
-        styleNavPill(navTabSettings, tab == TAB_SETTINGS);
+        PetThemeManager.PetTheme theme = PetThemeManager.getTheme(statsManager.getSelectedPet());
+        styleNavPill(navTabDashboard, tab == TAB_DASHBOARD, theme);
+        styleNavPill(navTabInsights, tab == TAB_INSIGHTS, theme);
+        styleNavPill(navTabSettings, tab == TAB_SETTINGS, theme);
 
         mainScrollView.scrollTo(0, 0);
         if (tab == TAB_INSIGHTS) {
@@ -360,14 +362,14 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void styleNavPill(@NonNull TextView tabView, boolean selected) {
+    private void styleNavPill(@NonNull TextView tabView, boolean selected, @NonNull PetThemeManager.PetTheme theme) {
         if (selected) {
-            tabView.setBackgroundResource(R.drawable.bg_glass_pill);
+            tabView.setBackground(PetThemeManager.createGlassPill(this, theme, true));
             tabView.setTextColor(0xFFFFFFFF);
             tabView.setTypeface(Typeface.DEFAULT_BOLD);
         } else {
             tabView.setBackground(null);
-            tabView.setTextColor(0xFF94A3B8);
+            tabView.setTextColor(0xFFCBD5E1);
             tabView.setTypeface(Typeface.DEFAULT);
         }
     }
@@ -837,14 +839,10 @@ public class MainActivity extends AppCompatActivity {
         if (tvActiveGoalPill != null) {
             tvActiveGoalPill.setBackground(PetThemeManager.createGlassPill(this, theme, false));
         }
-        // Refresh active nav pill tint
-        if (currentTab == TAB_DASHBOARD) {
-            navTabDashboard.setBackground(PetThemeManager.createGlassPill(this, theme, true));
-        } else if (currentTab == TAB_INSIGHTS) {
-            navTabInsights.setBackground(PetThemeManager.createGlassPill(this, theme, true));
-        } else if (currentTab == TAB_SETTINGS) {
-            navTabSettings.setBackground(PetThemeManager.createGlassPill(this, theme, true));
-        }
+        // Refresh active/inactive nav pill styling
+        styleNavPill(navTabDashboard, currentTab == TAB_DASHBOARD, theme);
+        styleNavPill(navTabInsights, currentTab == TAB_INSIGHTS, theme);
+        styleNavPill(navTabSettings, currentTab == TAB_SETTINGS, theme);
         MaterialButton btnInsightsShare = findViewById(R.id.btn_insights_share_card);
         PetThemeManager.applyPrimaryButton(btnInsightsShare, theme);
     }
@@ -881,7 +879,7 @@ public class MainActivity extends AppCompatActivity {
 
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_pet_lock, null);
         PetThemeManager.PetTheme lockTheme = PetThemeManager.getTheme(statsManager.getSelectedPet());
-        PetThemeManager.applyGlassCard(dialogView, lockTheme, 28f, true);
+        applyOpaqueDialogCard(dialogView, lockTheme, 28f);
         PetView petLockView = dialogView.findViewById(R.id.pet_lock_view);
         TextView tvLockMessage = dialogView.findViewById(R.id.tv_lock_message);
         TextView tvGuiltQuote = dialogView.findViewById(R.id.tv_lock_guilt_quote);
@@ -902,9 +900,7 @@ public class MainActivity extends AppCompatActivity {
                 .setView(dialogView)
                 .setCancelable(true)
                 .create();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
+        applyDialogWindowScrim(dialog);
 
         dialog.setOnCancelListener(d -> lockDialogDismissedThisSession = true);
 
@@ -925,7 +921,7 @@ public class MainActivity extends AppCompatActivity {
 
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_proof_gatekeeper, null);
         PetThemeManager.PetTheme proofTheme = PetThemeManager.getTheme(statsManager.getSelectedPet());
-        PetThemeManager.applyGlassCard(dialogView, proofTheme, 26f, true);
+        applyOpaqueDialogCard(dialogView, proofTheme, 26f);
         PetView petProofView = dialogView.findViewById(R.id.pet_proof_view);
         TextView tvProofTask = dialogView.findViewById(R.id.tv_proof_task);
         TextInputLayout tilProofNotes = dialogView.findViewById(R.id.til_proof_notes);
@@ -950,9 +946,7 @@ public class MainActivity extends AppCompatActivity {
                 .setView(dialogView)
                 .setCancelable(true)
                 .create();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
+        applyDialogWindowScrim(dialog);
 
         btnGallery.setOnClickListener(v -> {
             try {
@@ -1032,6 +1026,24 @@ public class MainActivity extends AppCompatActivity {
                     Snackbar.make(btnSimulateScroll, R.string.msg_direct_unblocked, Snackbar.LENGTH_SHORT).show();
                 })
                 .show();
+    }
+
+    private void applyDialogWindowScrim(@NonNull AlertDialog dialog) {
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            dialog.getWindow().setDimAmount(0.80f);
+        }
+    }
+
+    private void applyOpaqueDialogCard(@NonNull View cardView, @NonNull PetThemeManager.PetTheme theme, float cornerDp) {
+        float density = getResources().getDisplayMetrics().density;
+        GradientDrawable card = new GradientDrawable();
+        card.setShape(GradientDrawable.RECTANGLE);
+        card.setCornerRadius(cornerDp * density);
+        card.setColor((0xF8 << 24) | (theme.glassTint & 0x00FFFFFF));
+        card.setStroke(Math.max(1, Math.round(1.2f * density)), theme.borderStroke);
+        cardView.setBackground(card);
     }
 
     private boolean isAnyGateDialogShowing() {

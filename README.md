@@ -4,50 +4,73 @@
 
 # Drowsy
 
-**A goal-driven Instagram Reels & YouTube Shorts tracker and blocker powered by reactive virtual companions.**
+**A native Android (Java) goal-driven short-form video tracker, reactive virtual pet companion, binge-velocity detector, and proof-of-task blocker for Instagram Reels and YouTube Shorts.**
 
 [![Platform](https://img.shields.io/badge/Platform-Android%20(API%2026%2B)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
-[![Language](https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com)
+[![Language](https://img.shields.io/badge/Language-Java%2017-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com)
 [![Gradle](https://img.shields.io/badge/Gradle-8.13-02303A?style=for-the-badge&logo=gradle&logoColor=white)](https://gradle.org)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+
+[Download v1.0.0 APK](https://github.com/AyushSharma-ASH/Drowsy/releases/tag/v1.0.0) · [Report a Bug](https://github.com/AyushSharma-ASH/Drowsy/issues)
 
 </div>
 
 ---
 
-## Why Drowsy?
+## Screenshots
 
-Most screen-time blockers use static timers that are easy to ignore. **Drowsy** replaces passive limits with an active, floating glassmorphic overlay and reactive virtual companions (**NYX**, **BUD**, and **NEO**) that respond in real time to your scrolling velocity, daily quota, and personal goals—unlocking customizable bonus time only after proof of a real-world task.
+<p align="center">
+  <img src="screenshots/dashboard.webp" alt="Drowsy Dashboard" width="21%" />
+  <img src="screenshots/watch_check.jpg" alt="Watch Check Overlay & Floating Pill" width="21%" />
+  <img src="screenshots/proof_gate.webp" alt="Goal Task & Proof Gate" width="21%" />
+  <img src="screenshots/insights.webp" alt="7-Day Insights" width="21%" />
+</p>
+
+<p align="center">
+  <em>Dashboard · Live Overlay & Watch Check · Proof-of-Task Gate · 7-Day Insights</em>
+</p>
 
 ---
 
-## Key Features
+## Features
 
-- **Cross-Platform Short-Form Tracking** — Detects **Instagram Reels** and **YouTube Shorts** in real time using Android `AccessibilityService` with `WindowManager` overlays (`SYSTEM_ALERT_WINDOW`).
-- **Anti-Flicker Overlay Engine** — Debounced hide/show state handling (`400ms–600ms`) keeps the floating pill steady across tab switches, player controls, and app transitions.
-- **Reactive Virtual Companions & Dynamic Theming** — Switch between 3 companions, each dynamically theming the app dashboard, overlays, and popups across 5 reaction tiers:
+- **Multi-Platform Short-Form Tracking** (`ReelsCounterService`)
+  - Monitors **Instagram Reels** (`com.instagram.android`) and **YouTube Shorts** (`com.google.android.youtube`) via Android's `AccessibilityService`.
+  - Strict mutual-exclusion Instagram Reels detection to avoid false positives on the Home Feed, DMs, Stories, or Search.
+  - Persistent single-attach frosted-glass floating overlay pill (`SYSTEM_ALERT_WINDOW`) with `550ms` hide debounce, `1500ms` swipe cooldown, and a session dismiss button (`✕`).
+  - Global Master ON/OFF toggle (`app_enabled`) to pause tracking and overlays without disabling Accessibility permissions.
 
-| Companion | Theme Palette | Personality |
+- **Reactive Virtual Pet Companions & Dynamic Theming** (`PetView`, `PetThemeManager`)
+  - Three custom Canvas-drawn companions reacting across 5 escalating tiers (`0–20%`, `21–50%`, `51–75%`, `76–99%`, `100%+`):
+
+| Companion | Archetype | Palette |
 | :--- | :--- | :--- |
-| **NYX** | Midnight Indigo & Warm Amber | Calm night-owl accountability |
-| **BUD** | Moss Guardian & Sage Green | Grounded sprout companion |
-| **NEO** | Cyber-Byte Droid & Electric Cyan | Sharp, futuristic nudges |
+| **NYX** | Void Cat Sprite | Midnight Indigo & Warm Amber |
+| **BUD** | Moss Guardian | Sage & Forest Green |
+| **NEO** | Cyber-Byte Droid | Deep Slate & Electric Cyan |
 
-- **Discrete-Time Behavioral Engine**
-  - `1500ms` swipe debounce to prevent double-counting.
-  - `90-second` sliding-window binge-velocity detector ($\vert{}\mathcal{W}\vert{} \ge 6$ swipes triggers an alert) running in **$O(1)$ amortized time** per event.
-  - 5-state finite-state machine: `IDLE` → `TRACKING` → `BINGE_ALERT` → `BLOCKED` → `BONUS_WINDOW`.
-- **Proof-of-Task Unlock & Customizable Bonus Timer** — Complete a task to unlock extra scroll time (default **15 min**, configurable **1–60 min**) with a live `MM:SS` countdown, continued swipe tracking, and automatic pet mood reset that escalates as elapsed bonus time runs out.
-- **Flexible Controls** — Daily limit cap from **5 to 400**, master ON/OFF switch, onboarding flow, and overlay close (`✕`) button.
+  - Live per-pet frosted-glass theming across onboarding, dashboard, insights, settings, and overlays without restarting the app.
+
+- **Goal-Driven Accountability & Proof-of-Task Blocker** (`GuiltMessageEngine`, `MainActivity`)
+  - First-run 4-step frosted-glass onboarding (`OnboardingActivity`).
+  - Custom personal goal + daily limit (`5–400`, default `30`) synced bidirectionally between slider and numeric input.
+  - `REELS_ONLY` and `FULL_APP` block modes with optional pre-entry Mindful Pause.
+  - Rolling 90-second binge-velocity detector (`>= 6` swipes) and goal-tailored sarcastic guilt nudges every `+3` swipes past the daily limit.
+  - Proof-of-task gatekeeper (task notes + optional gallery/camera photo) that unlocks a **customizable extra bonus window** (`1–60` min, default `15` min).
+  - During bonus mode, the pet resets to Tier 1 and escalates by elapsed bonus time while showing a live `MM:SS` countdown and continuing to count swipes.
+
+- **Insights & Shareable Focus Card** (`WeeklyBarChartView`, `ShareCardHelper`)
+  - 7-day stacked Reels vs. Shorts chart, estimated time spent, reclaimed time, and clean streak tracking.
+  - Generates a shareable PNG summary card via `FileProvider`.
 
 ---
 
 ## Tech Stack
 
-- **Language:** Java
-- **Platform:** Native Android (`minSdk 26`, `targetSdk 34`)
-- **Core APIs:** `AccessibilityService`, `WindowManager` (`TYPE_APPLICATION_OVERLAY`), `SharedPreferences`
-- **Build System:** Gradle `8.13`
+- **Language:** Java (source/target 17)
+- **SDK:** `minSdk 26`, `targetSdk 34`, `compileSdk 34`
+- **Package ID:** `com.reelpulse.app`
+- **Dependencies:** Standard AndroidX & Material only (`appcompat:1.7.0`, `core:1.13.1`, `material:1.12.0`)
 
 ---
 
@@ -55,12 +78,15 @@ Most screen-time blockers use static timers that are easy to ignore. **Drowsy** 
 
 ```text
 app/src/main/java/com/reelpulse/app/
-├── MainActivity.java            # Dashboard, limit & bonus settings, pet selector
-├── OnboardingActivity.java      # First-run setup & goal onboarding
-├── ReelsCounterService.java     # Core AccessibilityService, debounce & state engine
-├── OverlayController.java       # Floating pill, mindful pause & block popups
-├── PetThemeManager.java         # Dynamic per-pet color theming
-├── PetView.java / PetState.java # Reactive companion rendering & tier logic
-├── GuiltMessageEngine.java      # Goal-tailored accountability nudges
-├── ReelStatsManager.java        # Daily/weekly stats persistence
-└── WeeklyBarChartView.java      # Custom usage bar chart
+├── GuiltMessageEngine.java    # Goal-tailored sarcastic nudges & proof tasks
+├── MainActivity.java          # Dashboard, Insights, Settings, Lock & Proof dialogs
+├── OnboardingActivity.java    # First-launch 4-step setup flow
+├── OverlayController.java     # Floating glass pill & popup cards
+├── PetState.java              # 5-tier pet reaction state model
+├── PetThemeManager.java       # Dynamic per-pet color palettes & glass styling
+├── PetType.java               # NYX, BUD, NEO definitions
+├── PetView.java               # Custom Canvas-drawn virtual pet view
+├── ReelStatsManager.java      # SharedPreferences persistence, history & bonus timer
+├── ReelsCounterService.java   # AccessibilityService tracking & blocking logic
+├── ShareCardHelper.java       # Shareable daily focus PNG card generator
+└── WeeklyBarChartView.java    # 7-day stacked Reels vs. Shorts chart view

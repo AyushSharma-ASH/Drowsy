@@ -8,103 +8,90 @@
     android:gravity="end"
     android:orientation="vertical">
 
-    <!-- Floating Pill Row with Corner Circular ✕ Close Button -->
-    <FrameLayout
+    <!-- Compact Floating Pill with inline ✕ Close Button (zero text overlap) -->
+    <LinearLayout
+        android:id="@+id/overlay_pill_root"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:paddingTop="6dp"
-        android:paddingEnd="6dp">
+        android:background="@drawable/bg_overlay_pill"
+        android:clickable="true"
+        android:elevation="8dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="7dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="5dp">
 
-        <!-- Compact Floating Pill (tap to expand/collapse break card) -->
+        <com.reelpulse.app.PetView
+            android:id="@+id/pet_overlay_mini"
+            android:layout_width="28dp"
+            android:layout_height="28dp" />
+
         <LinearLayout
-            android:id="@+id/overlay_pill_root"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_overlay_pill"
-            android:clickable="true"
-            android:clipChildren="false"
-            android:clipToPadding="false"
-            android:elevation="8dp"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="6dp"
-            android:paddingTop="5dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="5dp">
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:minWidth="84dp"
+            android:orientation="vertical">
 
-            <com.reelpulse.app.PetView
-                android:id="@+id/pet_overlay_mini"
-                android:layout_width="28dp"
-                android:layout_height="28dp" />
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/tv_overlay_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:minWidth="86dp"
-                android:orientation="vertical">
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:maxWidth="172dp"
+                android:shadowColor="#66000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="2"
+                android:singleLine="true"
+                android:text="0 / 30 • Chill mode 🍃"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tv_overlay_count"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
-                    android:includeFontPadding="false"
-                    android:maxLines="1"
-                    android:maxWidth="184dp"
-                    android:shadowColor="#66000000"
-                    android:shadowDx="0"
-                    android:shadowDy="1"
-                    android:shadowRadius="2"
-                    android:text="0 / 30 • Chill mode 🍃"
-                    android:textColor="#FFFFFF"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+            <ProgressBar
+                android:id="@+id/pb_overlay_pace"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_marginTop="4dp"
+                android:max="1000"
+                android:progress="0"
+                android:progressDrawable="@drawable/bg_mini_progress" />
 
-                <ProgressBar
-                    android:id="@+id/pb_overlay_pace"
-                    style="?android:attr/progressBarStyleHorizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="4dp"
-                    android:layout_marginTop="3dp"
-                    android:max="1000"
-                    android:progress="0"
-                    android:progressDrawable="@drawable/bg_mini_progress" />
-
-            </LinearLayout>
         </LinearLayout>
 
-        <!-- Little Circular ✕ Close Button (with generous touch target) -->
+        <!-- Inline Circular ✕ Close Button (never collides with status text) -->
         <FrameLayout
             android:id="@+id/btn_overlay_close_pill"
             android:layout_width="28dp"
             android:layout_height="28dp"
-            android:layout_gravity="top|end"
-            android:layout_marginTop="-8dp"
-            android:layout_marginEnd="-8dp"
+            android:layout_marginStart="2dp"
             android:clickable="true"
             android:contentDescription="@string/cd_close_overlay"
-            android:elevation="10dp"
             android:focusable="true">
 
             <TextView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:background="@drawable/bg_close_btn"
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:text="✕"
                 android:textColor="#FFFFFF"
-                android:textSize="10sp"
+                android:textSize="10.5sp"
                 android:textStyle="bold" />
         </FrameLayout>
 
-    </FrameLayout>
+    </LinearLayout>
 
     <!-- Binge-Velocity Alert Banner (>= 6 swipes in 90s, auto-dismiss 4s) -->
     <LinearLayout
