@@ -20,7 +20,7 @@
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/dashboard.jpg" alt="Drowsy Dashboard" width="21%" />
+  <img src="screenshots/Dashboard.jpg" alt="Drowsy Dashboard" width="21%" />
   <img src="screenshots/watch_check.jpg" alt="Watch Check Overlay & Floating Pill" width="21%" />
   <img src="screenshots/proof_gate.jpg" alt="Goal Task & Proof Gate" width="21%" />
   <img src="screenshots/insights.jpg" alt="7-Day Insights" width="21%" />
