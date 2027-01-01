@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Unified Glassmorphic Dark Aurora Palette -->
+    <color name="rp_primary">#34D399</color>
+    <color name="rp_on_primary">#062519</color>
+    <color name="rp_background">#0B1020</color>
+    <color name="rp_surface">#18FFFFFF</color>
+    <color name="rp_surface_variant">#26FFFFFF</color>
+    <color name="rp_outline">#3BFFFFFF</color>
+    <color name="rp_text_primary">#F8FAFC</color>
+    <color name="rp_text_secondary">#B8C5D6</color>
+
+    <color name="accent_reels">#FF7A8A</color>
+    <color name="accent_shorts">#56CCF2</color>
+
+    <color name="status_enabled_bg">#3334D399</color>
+    <color name="status_enabled_text">#6EE7B7</color>
+    <color name="status_disabled_bg">#38F87171</color>
+    <color name="status_disabled_text">#FCA5A5</color>
+
+    <color name="rp_danger">#FF6B6B</color>
+</resources>

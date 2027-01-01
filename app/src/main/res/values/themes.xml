@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ReelPulse" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/rp_primary</item>
+        <item name="colorOnPrimary">@color/rp_on_primary</item>
+        <item name="android:windowBackground">@drawable/bg_glass_aurora</item>
+        <item name="android:statusBarColor">#0B1020</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#09131B</item>
+    </style>
+</resources>

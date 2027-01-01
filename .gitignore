@@ -1,0 +1,24 @@
+# Build outputs & generated artifacts
+build/
+app/build/
+**/build/
+*.apk
+*.aab
+*.dex
+*.class
+*.ap_
+
+# Gradle & IDE caches / local machine files
+.gradle/
+.idea/
+*.iml
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Keystores & OS clutter
+*.jks
+*.keystore
+.DS_Store
+Thumbs.db
